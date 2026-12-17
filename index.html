@@ -42,23 +42,46 @@
 
   <!-- ✅ 語言跳轉邏輯 -->
   <script>
-    let userLang = navigator.language || navigator.userLanguage;
-    if (userLang.includes('TW') || userLang.includes('Hant')) {
-      userLang = 'zh-TW';
-    } else if (userLang.includes('CN') || userLang.includes('Hans')) {
-      userLang = 'zh-CN';
-    } else {
-      userLang = 'en';
-    }
-
     const langMap = {
       'zh-TW': 'privacy_policy_zh_tw.html',
       'zh-CN': 'privacy_policy_zh_cn.html',
-      'en': 'privacy_policy_en.html'
+      'en': 'privacy_policy_en.html',
+      'ja': 'privacy_policy_ja.html',
+      'ko': 'privacy_policy_ko.html',
+      'th': 'privacy_policy_th.html',
+      'vi': 'privacy_policy_vi.html',
+      'fr': 'privacy_policy_fr.html',
+      'de': 'privacy_policy_de.html',
+      'it': 'privacy_policy_it.html',
+      'id': 'privacy_policy_id.html'
     };
 
-    const redirectPage = langMap[userLang] || langMap['en'];
-    window.location.href = redirectPage;
+    // 把瀏覽器語言代碼對應到支援的語系，不支援則回傳 null
+    function resolveLang(tag) {
+      const t = (tag || '').toLowerCase();
+      const base = t.split(/[-_]/)[0];
+      if (base === 'zh') {
+        // 繁體：Hant、台灣、香港、澳門；其餘中文一律視為簡體
+        return /hant|tw|hk|mo/.test(t) ? 'zh-TW' : 'zh-CN';
+      }
+      if (base === 'in') return 'id'; // 印尼語舊代碼
+      return langMap[base] ? base : null;
+    }
+
+    const candidates = (navigator.languages && navigator.languages.length)
+      ? navigator.languages
+      : [navigator.language || navigator.userLanguage];
+
+    let userLang = 'en';
+    for (const tag of candidates) {
+      const resolved = resolveLang(tag);
+      if (resolved) {
+        userLang = resolved;
+        break;
+      }
+    }
+
+    window.location.href = langMap[userLang];
   </script>
 
   <!-- ✅ noscript fallback -->

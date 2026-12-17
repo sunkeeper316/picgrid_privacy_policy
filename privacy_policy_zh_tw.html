@@ -100,9 +100,33 @@
         border-color: #444;
       }
     }
+    .lang-switch {
+      text-align: right;
+      margin-bottom: 1em;
+    }
+
+    .lang-switch select {
+      font-size: 14px;
+      padding: 4px 8px;
+    }
   </style>
 </head>
 <body>
+    <nav class="lang-switch">
+        <select aria-label="Language" onchange="location.href=this.value">
+            <option value="privacy_policy_zh_tw.html" selected>繁體中文</option>
+            <option value="privacy_policy_zh_cn.html">简体中文</option>
+            <option value="privacy_policy_en.html">English</option>
+            <option value="privacy_policy_ja.html">日本語</option>
+            <option value="privacy_policy_ko.html">한국어</option>
+            <option value="privacy_policy_th.html">ไทย</option>
+            <option value="privacy_policy_vi.html">Tiếng Việt</option>
+            <option value="privacy_policy_fr.html">Français</option>
+            <option value="privacy_policy_de.html">Deutsch</option>
+            <option value="privacy_policy_it.html">Italiano</option>
+            <option value="privacy_policy_id.html">Bahasa Indonesia</option>
+        </select>
+    </nav>
     <h1>PicGrids 隱私權政策與使用條款</h1>
     <p>最後更新日期：2026-07-29</p>
     <p>感謝您使用 PicGrids。我們非常重視您的隱私與權益。本政策旨在向您詳細說明在您使用本 App 期間，我們如何處理與保護您的資料，以及您使用本 App 應遵守的相關規範與雙方的權利義務。</p>
